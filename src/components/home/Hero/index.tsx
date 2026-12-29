@@ -23,7 +23,7 @@ const Hero: React.FC = () => {
       ariaLabel: 'Follow me on X',
     },
     {
-      href: 'https://www.instagram.com/shadmanafzal.in/',
+      href: 'https://www.instagram.com/shady_after_dark/',
       logo: RiInstagramFill,
       ariaLabel: 'Follow me on Instagram',
     },
@@ -50,7 +50,7 @@ const Hero: React.FC = () => {
             Shadman Afzal
           </h1>
           <p className='mt-2 text-base text-white/65 sm:text-lg'>
-            Fullstack JavaScript developer
+            Software Engineer
           </p>
         </div>
       </div>

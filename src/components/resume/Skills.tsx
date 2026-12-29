@@ -5,7 +5,6 @@ import {
   FaAws,
   FaCss3,
   FaDocker,
-  FaGit,
   FaHtml5,
   FaNodeJs,
   FaReact,
@@ -15,6 +14,7 @@ import { IoLogoFirebase } from 'react-icons/io5';
 import {
   SiDart,
   SiDjango,
+  SiGit,
   SiJavascript,
   SiKubernetes,
   SiNestjs,
@@ -106,7 +106,7 @@ const Skills = () => {
     },
     {
       label: 'Git',
-      logo: FaGit,
+      logo: SiGit,
     },
     {
       label: 'MongoDB',
@@ -121,7 +121,9 @@ const Skills = () => {
   return (
     <>
       <div className='flex flex-col gap-2'>
-        <h2 className='text-3xl font-semibold tracking-tight text-white'>My Skills</h2>
+        <h2 className='text-3xl font-semibold tracking-tight text-white'>
+          My Skills
+        </h2>
         <div className='text-[15px] leading-relaxed text-white/65'>
           Proficient in Node.js, Next.js, React.js, Tailwind CSS, TypeScript,
           AWS, Docker with a focus on building responsive and scalable web
