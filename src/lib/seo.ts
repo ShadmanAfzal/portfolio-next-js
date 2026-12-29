@@ -25,8 +25,8 @@ export const metadata: Metadata = {
       'Software engineer with 4+ years in Node.js, React and AWS, building scalable backend systems and web apps. Explore my projects.',
     images: {
       url: '/images/homepage.png',
-      width: 1802,
-      height: 907,
+      width: 1200,
+      height: 630,
       alt: 'Shadman Afzal, Software Engineer: portfolio homepage',
     },
   },
@@ -39,6 +39,8 @@ export const metadata: Metadata = {
       url: '/images/homepage.png',
       alt: 'Shadman Afzal, Software Engineer: portfolio homepage',
     },
+    site: '@shadman_nawab',
+    creator: '@shadman_nawab',
   },
 };
 
@@ -51,4 +53,5 @@ export const jsonLd: Record<string, unknown> = {
   description:
     'Software engineer with 4+ years in Node.js, React and AWS, building scalable backend systems and web apps. Explore my projects.',
   knowsAbout: ['Node.js', 'React', 'AWS'],
+  sameAs: ['https://x.com/shadman_nawab'],
 };
