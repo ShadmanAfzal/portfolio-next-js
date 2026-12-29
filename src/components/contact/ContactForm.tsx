@@ -127,10 +127,10 @@ export default function ContactForm() {
     >
       <div className='site-section scroll-mt-20 flex flex-col gap-8 md:flex-row lg:gap-16'>
         <div className='surface-card w-full px-5 py-5 sm:px-7 sm:py-6 lg:w-[55%]'>
-          <h2 className='pb-2 text-xl font-semibold tracking-tight text-white'>
+          <h2 className='pb-2 text-2xl font-semibold tracking-tight text-white'>
             Let&apos;s connect
           </h2>
-          <div className='text-sm leading-relaxed text-white/65'>
+          <div className='leading-relaxed text-white/65'>
             Have a question, want to share an idea, or just say hello? Send me a
             message and I&apos;ll get back to you.
           </div>
