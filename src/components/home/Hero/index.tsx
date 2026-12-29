@@ -38,7 +38,7 @@ const Hero: React.FC = () => {
     <div className='mx-auto flex max-w-3xl flex-col items-center text-center'>
       <div className='mb-7 inline-flex items-center gap-2 rounded-full border border-line bg-black/70 px-4 py-2 text-sm text-white/65'>
         <span className='h-2 w-2 rounded-full bg-success' aria-hidden='true' />
-        Fullstack developer · New Delhi, India
+        Software Engineer · New Delhi, India
       </div>
       <div className='flex flex-col items-center gap-5 sm:flex-row sm:gap-6'>
         <ProfileImage />
@@ -49,9 +49,6 @@ const Hero: React.FC = () => {
           <h1 className='text-balance text-4xl font-semibold leading-[1.05] tracking-tight text-white sm:text-5xl lg:text-[60px]'>
             Shadman Afzal
           </h1>
-          <p className='mt-2 text-base text-white/65 sm:text-lg'>
-            Software Engineer
-          </p>
         </div>
       </div>
       <p className='mt-7 max-w-2xl text-balance text-base leading-7 text-white/65 sm:text-lg sm:leading-8'>
