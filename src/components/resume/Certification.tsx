@@ -53,14 +53,14 @@ const Certification = () => {
   return (
     <>
       <div className='flex flex-col gap-2'>
-        <div className='font-secondary text-3xl font-medium text-black/80'>My Certifications</div>
-        <div className='text-[15px] leading-relaxed text-black/70'>
+        <h2 className='text-3xl font-semibold tracking-tight text-white'>My Certifications</h2>
+        <div className='text-[15px] leading-relaxed text-white/65'>
           Earned industry-recognized certifications in cloud computing,
           demonstrating comprehensive expertise in AWS architecture, deployment,
           and optimization.
         </div>
       </div>
-      <div className='flex flex-col gap-4 py-4 lg:h-[360px] lg:overflow-y-auto scrollbar-custom'>
+      <div className='flex flex-col gap-3 py-5'>
         {certificate.map((cert, idx) => {
           return (
             <a
@@ -68,17 +68,17 @@ const Certification = () => {
               href={cert.link}
               target='_blank'
               rel='noopener noreferrer'
-              className='flex flex-col items-start justify-center gap-1 bg-card rounded-3xl py-4 px-6'
+              className='surface-card flex flex-col items-start justify-center gap-1 p-5 transition-colors hover:border-zinc-700 sm:p-6'
             >
               <div className='flex items-center gap-4 '>
-                <cert.logo size={28} />
+                <cert.logo size={28} className='shrink-0 text-white/75' />
                 <div>
-                  <div className='font-secondary text-[15px] font-medium'>{cert.name}</div>
-                  <div className='pb-0.5 text-sm text-black/65'>{cert.company}</div>
+                  <div className='text-[15px] font-semibold'>{cert.name}</div>
+                  <div className='pb-0.5 text-sm text-white/55'>{cert.company}</div>
                   {cert.endDate && (
                     <div className='text-sm'>
                       <span>Validity: </span>
-                      <span className='text-primary'>
+                      <span className='text-white/65'>
                         {showDuration(cert.startDate, cert.endDate)}
                       </span>
                     </div>

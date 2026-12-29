@@ -6,11 +6,9 @@ export default function Provider({ children }: { children: React.ReactNode }) {
   return (
     <MenuProvider>
       <div className='site-background min-h-screen font-primary'>
-        <div className='relative container mx-auto'>
-          <Header />
-          <Navigation />
-          {children}
-        </div>
+        <Header />
+        <Navigation />
+        <main className='site-content site-container'>{children}</main>
       </div>
     </MenuProvider>
   );

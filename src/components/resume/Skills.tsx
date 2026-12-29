@@ -24,7 +24,6 @@ import {
   SiTailwindcss,
   SiTypescript,
 } from 'react-icons/si';
-import { Tooltip } from 'react-tooltip';
 
 type SkillType = {
   label: string;
@@ -122,31 +121,23 @@ const Skills = () => {
   return (
     <>
       <div className='flex flex-col gap-2'>
-        <div className='font-secondary text-3xl font-medium text-black/80'>My Skills</div>
-        <div className='text-[15px] leading-relaxed text-black/70'>
+        <h2 className='text-3xl font-semibold tracking-tight text-white'>My Skills</h2>
+        <div className='text-[15px] leading-relaxed text-white/65'>
           Proficient in Node.js, Next.js, React.js, Tailwind CSS, TypeScript,
           AWS, Docker with a focus on building responsive and scalable web
           applications.
         </div>
       </div>
-      <div className='grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 py-4 lg:h-[360px] lg:overflow-y-auto scrollbar-custom'>
-        {skills.map((skill, idx) => {
-          return (
-            <div
-              key={idx}
-              data-tooltip-id='skills'
-              data-tooltip-content={skill.label}
-              data-tooltip-place='top'
-              className='group flex flex-col items-center justify-center gap-1 bg-card rounded-3xl py-4 px-6 transition-all duration-200 hover:text-primary'
-            >
-              <Tooltip id='skills' noArrow className='rounded-3xl' />
-              <skill.logo
-                size={40}
-                className='opacity-70 transition-opacity group-hover:opacity-100'
-              />
-            </div>
-          );
-        })}
+      <div className='grid grid-cols-2 gap-3 py-5 sm:grid-cols-3 xl:grid-cols-4'>
+        {skills.map((skill) => (
+          <div
+            key={skill.label}
+            className='surface-card flex min-h-24 items-center gap-3 p-4 text-white/75 transition-colors hover:border-zinc-700 hover:text-white'
+          >
+            <skill.logo size={28} aria-hidden='true' />
+            <span className='text-sm font-medium'>{skill.label}</span>
+          </div>
+        ))}
       </div>
     </>
   );

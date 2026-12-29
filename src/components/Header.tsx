@@ -1,74 +1,46 @@
 'use client';
 
+import { FaArrowRight, FaBars } from 'react-icons/fa6';
+
+import { NAVIGATION_LINKS } from '@/config/navigation';
 import { useMenu } from '@/state/menuContext';
-import { NAVIGATION_PATH } from '../config/navigationPath';
-import { usePathname } from 'next/navigation';
-import Link from 'next/link';
-import { FaBurger } from 'react-icons/fa6';
 
-type NavLinkProps = {
-  label: string;
-  path: string;
-};
-
-const Header: React.FC = () => {
-  const { toggleMenu } = useMenu();
-  const currentPath = usePathname();
-
-  const navLinks: NavLinkProps[] = [
-    {
-      label: 'Home',
-      path: NAVIGATION_PATH.HOME,
-    },
-    {
-      label: 'Resume',
-      path: NAVIGATION_PATH.RESUME,
-    },
-    {
-      label: 'Project',
-      path: NAVIGATION_PATH.PROJECT,
-    },
-  ];
+export default function Header() {
+  const { isOpen, toggleMenu } = useMenu();
 
   return (
-    <div className='flex justify-between py-8'>
-      <div />
-      <div className='hidden items-center lg:flex lg:gap-8'>
-        <div className='flex gap-8'>
-          {navLinks.map((link, idx) => {
+    <header className='sticky top-0 z-30 border-b border-line bg-black/80 backdrop-blur-md'>
+      <div className='mx-auto flex h-12 max-w-[1152px] items-center justify-end px-5 lg:px-8'>
+        <nav className='hidden items-center gap-7 md:flex' aria-label='Main navigation'>
+          {NAVIGATION_LINKS.map((link) => {
             return (
-              <Link
-                key={idx}
-                href={link.path}
-                className={
-                  currentPath === link.path ? 'text-primary' : undefined
-                }
-                aria-label={link.label}
+              <a
+                key={link.href}
+                href={link.href}
+                className='text-sm text-white/65 transition-colors hover:text-white'
               >
-                <div className='hover:text-primary'>
-                  {link.label}
-                </div>
-              </Link>
+                {link.label}
+              </a>
             );
           })}
-        </div>
-        <Link
-          className='rounded-full bg-primary px-4 py-1.5 text-sm font-secondary font-semibold text-background transition-all duration-200 ease-in-out active:scale-95'
-          aria-label="Let's Connect"
-          href={NAVIGATION_PATH.CONTACT}
-        >
-          <span>Let&apos;s Connect</span>
-        </Link>
-      </div>
-      <button
-        className='lg:hidden text-primary font-secondary active:scale-95 transition-all duration-200 ease-in-out'
-        onClick={toggleMenu}
-        aria-label='Open navigation menu'
-      >
-        <FaBurger size={30} />
-      </button>
-    </div>
-  );
-};
+          <a
+            href='#contact'
+            className='inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 text-sm font-semibold text-black transition-colors hover:bg-zinc-200'
+          >
+            Let&apos;s connect <FaArrowRight size={12} aria-hidden='true' />
+          </a>
+        </nav>
 
-export default Header;
+        <button
+          className='grid h-10 w-10 place-items-center rounded-full border border-line text-white transition-colors hover:bg-zinc-900 md:hidden'
+          onClick={toggleMenu}
+          aria-label='Open navigation menu'
+          aria-expanded={isOpen}
+          aria-controls={isOpen ? 'mobile-navigation' : undefined}
+        >
+          <FaBars size={18} aria-hidden='true' />
+        </button>
+      </div>
+    </header>
+  );
+}
