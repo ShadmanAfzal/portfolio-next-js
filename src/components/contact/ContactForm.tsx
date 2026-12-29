@@ -119,7 +119,7 @@ export default function ContactForm() {
     clickEvent: React.MouseEvent<HTMLAnchorElement>
   ) => {
     const data = formRef.current ? new FormData(formRef.current) : null;
-    const subject = encodeURIComponent('Contact from your portfolio');
+    const subject = encodeURIComponent("Saw your portfolio, let's connect");
     const message = encodeURIComponent(String(data?.get('message') ?? ''));
 
     clickEvent.currentTarget.href = `mailto:shadman.afzal.7@gmail.com?subject=${subject}&body=${message}`;
