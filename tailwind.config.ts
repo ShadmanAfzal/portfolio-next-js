@@ -1,5 +1,4 @@
 import type { Config } from 'tailwindcss';
-import cornerShapePlugin from 'tailwindcss-corner-shape';
 
 export default {
   content: [
@@ -25,12 +24,14 @@ export default {
     },
     extend: {
       colors: {
-        background: '#f2e8da',
-        primary: '#3b2418',
-        secondary: '#3b2418',
-        card: '#3B24180D',
+        background: '#000000',
+        primary: '#ffffff',
+        secondary: '#e4e4e7',
+        card: '#09090b',
+        line: '#18181b',
+        muted: '#a1a1aa',
+        success: '#4ed589',
       },
     },
   },
-  plugins: [cornerShapePlugin({ default: 'squircle' })],
 } satisfies Config;

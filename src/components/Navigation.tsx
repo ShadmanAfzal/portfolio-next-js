@@ -1,105 +1,100 @@
 'use client';
 
 import { IoMdClose } from 'react-icons/io';
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
+
+import { NAVIGATION_LINKS } from '@/config/navigation';
 import { useMenu } from '@/state/menuContext';
-import { NAVIGATION_PATH } from '@/config/navigationPath';
-import { usePathname, useRouter } from 'next/navigation';
-
-type NavLinkProps = {
-  label: string;
-  path: string;
-};
-
-const navLinks: NavLinkProps[] = [
-  {
-    label: 'Home',
-    path: NAVIGATION_PATH.HOME,
-  },
-  {
-    label: 'Resume',
-    path: NAVIGATION_PATH.RESUME,
-  },
-  {
-    label: 'Project',
-    path: NAVIGATION_PATH.PROJECT,
-  },
-  {
-    label: 'Contact',
-    path: NAVIGATION_PATH.CONTACT,
-  },
-];
 
 export default function Navigation() {
   const { isOpen, closeMenu } = useMenu();
-  const currentPath = usePathname();
-  const router = useRouter();
+  const closeButtonRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     if (isOpen) {
+      const previousOverflow = document.body.style.overflow;
       document.body.style.overflow = 'hidden';
+      closeButtonRef.current?.focus();
+      const handleKeyDown = (event: KeyboardEvent) => {
+        if (event.key === 'Escape') closeMenu();
+        if (event.key !== 'Tab') return;
+
+        const dialog = document.getElementById('mobile-navigation');
+        const focusable = dialog?.querySelectorAll<HTMLElement>(
+          'a[href], button:not([disabled])'
+        );
+        if (!focusable?.length) return;
+
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+        if (event.shiftKey && document.activeElement === first) {
+          event.preventDefault();
+          last.focus();
+        } else if (!event.shiftKey && document.activeElement === last) {
+          event.preventDefault();
+          first.focus();
+        }
+      };
+      document.addEventListener('keydown', handleKeyDown);
+
+      return () => {
+        document.body.style.overflow = previousOverflow;
+        document.removeEventListener('keydown', handleKeyDown);
+      };
     } else {
-      document.body.style.overflow = 'auto';
+      document.body.style.overflow = '';
     }
 
     return () => {
-      document.body.style.overflow = 'auto';
+      document.body.style.overflow = '';
     };
-  }, [isOpen]);
+  }, [isOpen, closeMenu]);
 
   if (!isOpen) return null;
 
-  const navigateToTab = (tab: NavLinkProps) => {
-    closeMenu();
-    router.push(tab.path);
-  };
-
   return (
     <div
-      className='fixed inset-0 z-20 bg-black/40 backdrop-blur-sm transition-opacity duration-300'
+      className='fixed inset-0 z-40 bg-black/70 backdrop-blur-sm'
       onClick={closeMenu}
     >
       <div
-        className='absolute right-0 top-0 h-full w-[80%] max-w-sm bg-background shadow-xl transition-transform duration-300 ease-out'
+        id='mobile-navigation'
+        role='dialog'
+        aria-modal='true'
+        aria-label='Mobile navigation'
+        className='absolute right-0 top-0 flex h-full w-[min(88vw,24rem)] flex-col border-l border-line bg-black p-6 shadow-2xl'
         onClick={(event) => event.stopPropagation()}
       >
-        <div className='h-full flex flex-col p-6'>
+        <div className='flex items-center justify-between border-b border-line pb-5'>
+          <span className='text-sm font-semibold'>Menu</span>
           <button
+            ref={closeButtonRef}
             onClick={closeMenu}
-            className='self-end text-primary font-secondary hover:opacity-70 transition-opacity active:scale-90'
+            className='grid h-10 w-10 place-items-center rounded-full border border-line text-white transition-colors hover:bg-zinc-900'
             aria-label='Close navigation menu'
           >
-            <IoMdClose size={28} />
+            <IoMdClose size={22} />
           </button>
-
-          <div className='my-6'>
-            <div className=' text-2xl font-semibold'>
-              <span>shadmanafzal</span>
-              <span className='text-primary'>.in</span>
-            </div>
-          </div>
-
-          <nav className='flex flex-col gap-4'>
-            {navLinks.map((navLink, idx) => {
-              const isActive = currentPath === navLink.path;
-              return (
-                <button
-                  key={idx}
-                  className={`text-center px-4 h-[40px] rounded-3xl transition-all duration-200 ${
-                    isActive
-                      ? 'bg-primary text-background'
-                      : 'bg-card bg-opacity-75  cursor-pointer'
-                  }`}
-                  onClick={() => navigateToTab(navLink)}
-                >
-                  <span className='text-sm font-secondary font-semibold'>
-                    {navLink.label}
-                  </span>
-                </button>
-              );
-            })}
-          </nav>
         </div>
+        <nav className='flex flex-col gap-2 py-6' aria-label='Mobile navigation links'>
+          {NAVIGATION_LINKS.map((navLink) => (
+            <a
+              key={navLink.href}
+              href={navLink.href}
+              onClick={closeMenu}
+              className='flex h-12 items-center rounded-xl px-4 text-sm font-medium text-white/65 transition-colors hover:bg-zinc-900 hover:text-white'
+            >
+              {navLink.label}
+            </a>
+          ))}
+          <a
+            href='#contact'
+            onClick={closeMenu}
+            className='pill-link pill-link-primary mt-4 w-full'
+          >
+            Let&apos;s connect <span aria-hidden='true'>→</span>
+          </a>
+        </nav>
       </div>
     </div>
   );

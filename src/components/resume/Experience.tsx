@@ -81,39 +81,43 @@ const Experience = () => {
   return (
     <>
       <div className='flex flex-col gap-2'>
-        <div className='font-secondary text-3xl font-medium text-black/80'>My Experience</div>
-        <div className='text-[15px] leading-relaxed text-black/70'>
+        <h2 className='text-3xl font-semibold tracking-tight text-white'>My Experience</h2>
+        <div className='text-[15px] leading-relaxed text-white/65'>
           Experienced in developing scalable software solutions with expertise
           in full-stack development, cloud technologies, and system
           optimization.
         </div>
       </div>
-      <div className='flex flex-col gap-4 py-4 lg:h-[360px] lg:overflow-y-auto scrollbar-custom'>
+      <div className='flex flex-col gap-3 py-5'>
         {experiences.map((experience, idx) => {
           const isExpanded = experience.showMore;
           return (
-            <div
+            <button
+              type='button'
               key={idx}
-              className='flex flex-col gap-1 bg-card rounded-3xl py-4 px-6 transition-all duration-200 cursor-pointer'
+              aria-expanded={isExpanded}
+              aria-controls={`experience-details-${idx}`}
+              className='surface-card flex w-full flex-col gap-2 p-5 text-left transition-colors hover:border-zinc-700 sm:p-6'
               onClick={() => expandExperience(experience.company)}
             >
-              <div className='text-sm text-primary'>
+              <div className='text-xs font-medium uppercase tracking-wide text-white/55'>
                 {formatDate(experience.startDate)} -{' '}
                 {experience.isCurrent
                   ? 'Present'
                   : formatDate(experience.endDate!)}
               </div>
-              <div className='font-secondary text-[15px] font-medium'>{experience.company}</div>
-              <div className='flex justify-between items-center'>
-                <div className='text-sm text-black/70'>{experience.position}</div>
-                <div className='flex items-center gap-2 text-sm text-black/70'>
-                  <span className='text-primary'>
+              <div className='text-base font-semibold'>{experience.company}</div>
+              <div className='flex flex-col justify-between gap-2 sm:flex-row sm:items-center'>
+                <div className='text-sm text-white/65'>{experience.position}</div>
+                <div className='flex items-center gap-2 text-sm text-white/55'>
+                  <span className='text-white/70'>
                     <FaLocationDot />
                   </span>
                   {experience.location}
                 </div>
               </div>
               <div
+                id={`experience-details-${idx}`}
                 className={`transition-all duration-300 overflow-hidden ${
                   isExpanded ? 'h-auto py-2' : 'h-0'
                 }`}
@@ -122,13 +126,13 @@ const Experience = () => {
                   {isExpanded &&
                     experience.description.map((desc, idx) => (
                       <div className='flex gap-2' key={idx}>
-                        <span className='text-primary'>•</span>
-                        <p className='text-sm leading-relaxed text-black/70'>{desc}</p>
+                        <span className='text-white/55'>•</span>
+                        <p className='text-sm leading-relaxed text-white/65'>{desc}</p>
                       </div>
                     ))}
                 </div>
               </div>
-            </div>
+            </button>
           );
         })}
       </div>

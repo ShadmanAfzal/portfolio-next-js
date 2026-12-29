@@ -30,32 +30,32 @@ const Education = () => {
   return (
     <>
       <div className='flex flex-col gap-2'>
-        <div className='font-secondary text-3xl font-medium text-black/80'>My Education</div>
-        <div className='text-[15px] leading-relaxed text-black/70'>
+        <h2 className='text-3xl font-semibold tracking-tight text-white'>My Education</h2>
+        <div className='text-[15px] leading-relaxed text-white/65'>
           Gained comprehensive knowledge in software development, data
           management, and emerging technologies, equipping me with the skills to
           apply innovative solutions to real-world challenges.
         </div>
       </div>
-      <div className='flex flex-col gap-4 py-4 lg:h-[360px] lg:overflow-y-auto scrollbar-custom'>
+      <div className='flex flex-col gap-3 py-5'>
         {educations.map((experience, idx) => {
           return (
             <div
               key={idx}
-              className='flex flex-col gap-1 bg-card rounded-3xl py-4 px-6 transition-all duration-200'
+              className='surface-card flex flex-col gap-2 p-5 sm:p-6'
             >
-              <div className='text-sm text-primary'>
+              <div className='text-xs font-medium uppercase tracking-wide text-white/55'>
                 {formatDate(experience.startDate)} -{' '}
                 {formatDate(experience.endDate!)}
               </div>
-              <div className='flex justify-between items-center flex-wrap  text-[15px]'>
-                <div className='font-secondary font-medium'>{experience.college}</div>
-                <div>{experience.grade}</div>
+              <div className='flex flex-wrap items-center justify-between gap-2 text-[15px]'>
+                <div className='font-semibold'>{experience.college}</div>
+                <div className='rounded-full border border-line px-3 py-1 text-xs text-white/65'>{experience.grade}</div>
               </div>
               <div className='flex flex-wrap justify-between items-start gap-2'>
-                <div className='text-sm text-black/70'>{experience.degree}</div>
-                <div className='flex items-center gap-2 text-sm text-black/70'>
-                  <span className='text-primary'>
+                <div className='text-sm text-white/65'>{experience.degree}</div>
+                <div className='flex items-center gap-2 text-sm text-white/55'>
+                  <span className='text-white/70'>
                     <FaLocationDot />
                   </span>
                   {experience.location}

@@ -39,12 +39,12 @@ const AboutMe = () => {
     },
     {
       key: 'GitHub',
-      value: 'github/ShadmanAfzal',
+      value: 'github.com/ShadmanAfzal',
       link: 'https://github.com/ShadmanAfzal/',
     },
     {
       key: 'LinkedIn',
-      value: 'linkedin/shadman-afzal',
+      value: 'linkedin.com/in/shadman-afzal',
       link: 'https://www.linkedin.com/in/shadman-afzal/',
     },
   ];
@@ -52,24 +52,28 @@ const AboutMe = () => {
   return (
     <>
       <div className='flex flex-col gap-2'>
-        <div className='font-secondary text-3xl font-medium text-black/80'>About Me</div>
-        <div className='text-[15px] leading-relaxed text-black/70'>
+        <h2 className='text-3xl font-semibold tracking-tight text-white'>About Me</h2>
+        <div className='text-[15px] leading-relaxed text-white/65'>
           A Fullstack JavaScript developer based in New Delhi, India, with{' '}
           {yearsOfExperience} years of experience in Node.js, React.js, and AWS,
           focused on building software that solves real-world problems.
         </div>
       </div>
-      <div className='grid grid-cols-1 gap-8 py-4 text-[15px] text-black/70 md:grid-cols-2'>
+      <div className='grid grid-cols-1 gap-3 py-5 text-sm md:grid-cols-2'>
         {details.map((detail, idx) => {
           return (
-            <div className='flex gap-2' key={idx}>
-              <span>{detail.key}:</span>
-              <span className='font-semibold text-black/90'>
+            <div
+              className='surface-card flex flex-wrap items-baseline gap-2 p-4'
+              key={idx}
+            >
+              <span className='text-white/50'>{detail.key}</span>
+              <span className='font-semibold text-white'>
                 {detail.link ? (
                   <a
                     href={detail.link}
                     target='_blank'
                     rel='noopener noreferrer'
+                    className='transition-colors hover:text-white/70'
                   >
                     {detail.value}
                   </a>
