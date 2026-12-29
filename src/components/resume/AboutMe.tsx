@@ -52,11 +52,13 @@ const AboutMe = () => {
   return (
     <>
       <div className='flex flex-col gap-2'>
-        <h2 className='text-3xl font-semibold tracking-tight text-white'>About Me</h2>
+        <h2 className='text-3xl font-semibold tracking-tight text-white'>
+          About Me
+        </h2>
         <div className='text-[15px] leading-relaxed text-white/65'>
-          A Fullstack JavaScript developer based in New Delhi, India, with{' '}
-          {yearsOfExperience} years of experience in Node.js, React.js, and AWS,
-          focused on building software that solves real-world problems.
+          I&apos;m a software engineer based in New Delhi, India, with{' '}
+          {yearsOfExperience} years of experience in Node.js, React.js, and AWS.
+          I focus on building software that solves real-world problems.
         </div>
       </div>
       <div className='grid grid-cols-1 gap-3 py-5 text-sm md:grid-cols-2'>
