@@ -23,7 +23,7 @@ const Hero: React.FC = () => {
       ariaLabel: 'Follow me on X',
     },
     {
-      href: 'https://www.instagram.com/shadmanafzal.in/',
+      href: 'https://www.instagram.com/shady_after_dark/',
       logo: RiInstagramFill,
       ariaLabel: 'Follow me on Instagram',
     },
