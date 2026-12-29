@@ -59,7 +59,7 @@ This is the source code for my personal portfolio website. The website showcases
 
 ## Screenshots
 
-![Homepage](https://raw.githubusercontent.com/ShadmanAfzal/portfolio-next-js/refs/heads/main/public/images/homepage.png)
+![Homepage](https://github.com/user-attachments/assets/c0f8ec6b-31c6-407d-8d3c-e808df408b84)
 
 ## License
 
