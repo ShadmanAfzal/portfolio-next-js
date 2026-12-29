@@ -265,7 +265,7 @@ export default function ContactForm() {
                 href='https://www.linkedin.com/in/shadman-afzal'
                 className='transition-colors hover:text-white/70'
               >
-                linkedin/shadman-afzal
+                linkedin.com/in/shadman-afzal
               </a>
             </div>
           </div>

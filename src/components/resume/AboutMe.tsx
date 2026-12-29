@@ -39,12 +39,12 @@ const AboutMe = () => {
     },
     {
       key: 'GitHub',
-      value: 'github/ShadmanAfzal',
+      value: 'github.com/ShadmanAfzal',
       link: 'https://github.com/ShadmanAfzal/',
     },
     {
       key: 'LinkedIn',
-      value: 'linkedin/shadman-afzal',
+      value: 'linkedin.com/in/shadman-afzal',
       link: 'https://www.linkedin.com/in/shadman-afzal/',
     },
   ];
