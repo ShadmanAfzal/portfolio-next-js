@@ -1,6 +1,6 @@
 import { Db, MongoClient } from 'mongodb';
 
-const DATABASE_URL = process.env.DATABASE_URL!;
+const DATABASE_URL = process.env.MONGODB_URI!;
 const MONGODB_DB = process.env.MONGODB_DB!;
 const MONGODB_DB_NON_PROD = process.env.MONGODB_DB_NON_PROD!;
 
