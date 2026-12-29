@@ -115,6 +115,16 @@ export default function ContactForm() {
     }
   };
 
+  const handleEmailClick = (
+    clickEvent: React.MouseEvent<HTMLAnchorElement>
+  ) => {
+    const data = formRef.current ? new FormData(formRef.current) : null;
+    const subject = encodeURIComponent('Contact from your portfolio');
+    const message = encodeURIComponent(String(data?.get('message') ?? ''));
+
+    clickEvent.currentTarget.href = `mailto:shadman.afzal.7@gmail.com?subject=${subject}&body=${message}`;
+  };
+
   return (
     <motion.section
       id='contact'
@@ -258,7 +268,9 @@ export default function ContactForm() {
               <FaLinkedinIn size={26} />
             </div>
             <div className='flex flex-col justify-center gap-1'>
-              <div className='text-sm leading-tight text-white/50'>LinkedIn</div>
+              <div className='text-sm leading-tight text-white/50'>
+                LinkedIn
+              </div>
               <a
                 target='_blank'
                 rel='noopener noreferrer'
@@ -287,7 +299,10 @@ export default function ContactForm() {
               {modalData.success ? (
                 <IoCheckmarkCircleOutline className='text-primary' size={56} />
               ) : (
-                <IoInformationCircleOutline className='text-white/70' size={56} />
+                <IoInformationCircleOutline
+                  className='text-white/70'
+                  size={56}
+                />
               )}
             </div>
 
@@ -302,6 +317,7 @@ export default function ContactForm() {
               <a
                 href='mailto:shadman.afzal.7@gmail.com'
                 className='text-sm font-medium underline underline-offset-4'
+                onClick={handleEmailClick}
               >
                 Email me directly
               </a>

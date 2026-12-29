@@ -75,6 +75,37 @@
     mask-image: linear-gradient(to bottom, #000 0%, transparent 100%);
   }
 
+  .site-background::after {
+    content: '';
+    position: absolute;
+    inset: 0 0 auto;
+    z-index: -1;
+    height: min(760px, 100vh);
+    pointer-events: none;
+
+    background-image: url('/images/grid-beams.svg');
+    opacity: 0.35;
+    background-size: 504px 640px;
+
+    mask-image: linear-gradient(to bottom, #000 0%, transparent 100%);
+    animation: grid-beams 10s linear infinite;
+  }
+
+  @keyframes grid-beams {
+    from {
+      background-position: 0 0;
+    }
+    to {
+      background-position: 0 640px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .site-background::after {
+      display: none;
+    }
+  }
+
   .site-content {
     position: relative;
     z-index: 1;

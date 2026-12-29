@@ -6,6 +6,7 @@ import { Bricolage_Grotesque, DM_Sans } from 'next/font/google';
 import { Analytics } from '@vercel/analytics/react';
 import { SpeedInsights } from '@vercel/speed-insights/next';
 import Header from '@/components/Header';
+import Footer from '@/components/Footer';
 
 const bricolageGrotesque = Bricolage_Grotesque({
   subsets: ['latin'],
@@ -68,6 +69,7 @@ export default function RootLayout({
         <div className='site-background min-h-screen font-primary'>
           <Header />
           <main className='site-content site-container'>{children}</main>
+          <Footer />
         </div>
         <Analytics />
         <SpeedInsights />
