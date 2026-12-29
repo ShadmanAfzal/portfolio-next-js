@@ -43,7 +43,8 @@ export default function ProjectCarousel() {
     const firstSlide = track?.firstElementChild;
     if (!carousel || !track || !firstSlide) return;
 
-    const gap = Number.parseFloat(window.getComputedStyle(track).columnGap) || 0;
+    const gap =
+      Number.parseFloat(window.getComputedStyle(track).columnGap) || 0;
     carousel.scrollBy({
       left: direction * (firstSlide.getBoundingClientRect().width + gap),
       behavior: 'smooth',
@@ -59,9 +60,9 @@ export default function ProjectCarousel() {
           </p>
           <h2
             id='projects-heading'
-            className='text-3xl font-semibold tracking-tight sm:text-[30px]'
+            className='text-3xl font-semibold tracking-tight'
           >
-            Projects built to be useful
+            Things I&apos;ve built
           </h2>
         </div>
         <div className='flex shrink-0 gap-2'>
