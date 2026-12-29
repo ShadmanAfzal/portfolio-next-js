@@ -6,8 +6,8 @@ import { NAVIGATION_LINKS } from '@/config/navigation';
 
 export default function Header() {
   return (
-    <header className='sticky top-0 z-30 border-b border-line bg-black/80 backdrop-blur-md'>
-      <div className='mx-auto flex h-12 max-w-[1152px] items-center justify-end px-5 lg:px-8'>
+    <header className='hidden md:block sticky top-0 z-30 border-b border-line bg-black/80 backdrop-blur-md'>
+      <div className='mx-auto flex h-14 max-w-[1152px] items-center justify-end px-5 lg:px-8'>
         <nav
           className='hidden items-center gap-7 md:flex'
           aria-label='Main navigation'
